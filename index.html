@@ -83,9 +83,53 @@
       font-size: 12px;
     }
 
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
     .today {
       color: var(--muted);
       font-size: 13px;
+    }
+
+    .owner-pill {
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      color: var(--green-dark);
+      background: var(--green-soft);
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .logout-button {
+      height: 32px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      background: var(--white);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .logout-button:hover:not(:disabled) {
+      border-color: #cbd3c7;
+      background: #fafbf8;
+    }
+
+    .logout-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    body.auth-checking .page {
+      visibility: hidden;
     }
 
     .intro {
@@ -143,7 +187,7 @@
 
     .entry-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: 1.2fr 1fr 1.4fr;
       gap: 14px;
     }
 
@@ -181,17 +225,10 @@
       margin-top: 18px;
     }
 
-    .balance-preview {
+    .entry-hint {
       margin: 0;
       color: var(--muted);
-      font-size: 13px;
-    }
-
-    .balance-preview strong {
-      margin-left: 5px;
-      color: var(--amber);
-      font-size: 17px;
-      font-variant-numeric: tabular-nums;
+      font-size: 12px;
     }
 
     .submit-button {
@@ -467,6 +504,317 @@
       font-size: 13px;
     }
 
+    .loading-banner {
+      display: none;
+      padding: 14px 20px;
+      border-top: 1px solid #f0f1ed;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .loading-banner.active {
+      display: block;
+    }
+
+    .toast-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      border: 1px solid #cfe0d2;
+      border-radius: 10px;
+      color: var(--green-dark);
+      background: var(--green-soft);
+      font-size: 13px;
+      font-weight: 550;
+    }
+
+    .toast-banner.visible {
+      display: flex;
+    }
+
+    .toast-banner.error {
+      border-color: #f0cbc7;
+      color: #a13b32;
+      background: #fdf1ef;
+    }
+
+    .toast-close {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .id-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: #4f5b51;
+      background: #fafbf8;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .customer-link {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .customer-link:hover .customer-name {
+      color: var(--green);
+      text-decoration: underline;
+    }
+
+    .address-cell {
+      max-width: 240px;
+      overflow: hidden;
+      color: #606a61;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .action-btn {
+      height: 30px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: var(--ink);
+      background: var(--white);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      border-color: #c2ccc0;
+      background: #fafbf8;
+    }
+
+    .action-btn.primary {
+      border-color: #cfe0d2;
+      color: var(--green-dark);
+      background: var(--green-soft);
+    }
+
+    .action-btn.primary:hover:not(:disabled) {
+      background: #ddebdc;
+    }
+
+    .action-btn.warn {
+      border-color: #f1dec0;
+      color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .action-btn.warn:hover:not(:disabled) {
+      background: #fae8ca;
+    }
+
+    .action-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 22px;
+      border-top: 1px solid var(--line);
+      background: #fafbf8;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      margin-bottom: 18px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      background: var(--white);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .back-button:hover {
+      background: #fafbf8;
+    }
+
+    .profile-card {
+      margin-bottom: 20px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .profile-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .profile-avatar {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border-radius: 14px;
+      color: var(--green-dark);
+      background: var(--green-soft);
+      font-size: 15px;
+      font-weight: 750;
+    }
+
+    .profile-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .profile-name {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 720;
+      letter-spacing: -0.03em;
+    }
+
+    .profile-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .profile-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .meta-item {
+      display: grid;
+      gap: 4px;
+    }
+
+    .meta-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .meta-value {
+      font-size: 13px;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: grid;
+      padding: 20px;
+      place-items: center;
+      background: rgba(29, 43, 34, 0.42);
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-card {
+      width: min(460px, 100%);
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: 0 18px 40px rgba(29, 43, 34, 0.16);
+    }
+
+    .modal-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 720;
+    }
+
+    .modal-copy {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .modal-fields {
+      display: grid;
+      gap: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .secondary-button {
+      height: 38px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      background: var(--white);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .secondary-button:hover:not(:disabled) {
+      background: #fafbf8;
+    }
+
     .footnote {
       margin: 14px 2px 0;
       color: var(--muted);
@@ -489,6 +837,10 @@
       }
 
       .entry-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-meta-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
@@ -580,10 +932,14 @@
       .summary-value {
         font-size: 20px;
       }
+
+      .profile-meta-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
-<body>
+<body class="auth-checking">
   <main class="page">
     <header class="topbar">
       <div class="brand">
@@ -593,241 +949,380 @@
           <p class="brand-caption">Customer account book</p>
         </div>
       </div>
-      <time class="today" id="today"></time>
+      <div class="topbar-meta">
+        <time class="today" id="today"></time>
+        <span class="owner-pill" id="owner-name" hidden></span>
+        <button class="logout-button" id="logout-button" type="button" hidden>Sign out</button>
+      </div>
     </header>
 
-    <section class="intro" aria-labelledby="page-title">
-      <p class="eyebrow">Shop overview</p>
-      <h1 id="page-title">Customer ledger</h1>
-      <p class="intro-copy">Record rice sales, track payments, and see outstanding balances at a glance.</p>
-    </section>
+    <div class="toast-banner" id="toast-banner" role="status" aria-live="polite">
+      <span id="toast-text"></span>
+      <button class="toast-close" id="toast-close" type="button" aria-label="Dismiss notification">×</button>
+    </div>
 
-    <section class="entry-card" aria-labelledby="entry-heading">
-      <h2 class="entry-heading" id="entry-heading">Add a rice sale</h2>
-      <p class="entry-description">Enter the sale and payment details. The balance updates automatically.</p>
-      <form id="customer-form">
-        <div class="entry-grid">
-          <label class="field-label" for="customer-name">Customer name
-            <input class="field-input" id="customer-name" name="name" type="text" maxlength="80" autocomplete="name" required>
-          </label>
-          <label class="field-label" for="customer-phone">Phone number
-            <input class="field-input" id="customer-phone" name="phone" type="tel" maxlength="24" autocomplete="tel" required>
-          </label>
-          <label class="field-label" for="rice-weight">Rice weight (kg)
-            <input class="field-input" id="rice-weight" name="weightKg" type="number" min="0.01" step="0.01" placeholder="e.g. 25" required>
-          </label>
-          <label class="field-label" for="total-amount">Total amount (₹)
-            <input class="field-input" id="total-amount" name="totalAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 2500" required>
-          </label>
-          <label class="field-label" for="amount-paid">Amount paid (₹)
-            <input class="field-input" id="amount-paid" name="amountPaid" type="number" min="0" step="0.01" value="0" required>
-          </label>
-        </div>
-        <div class="entry-footer">
-          <p class="balance-preview">Balance due <strong id="balance-preview">₹0.00</strong></p>
-          <button class="submit-button" type="submit">Add to customer ledger</button>
-        </div>
-        <p class="form-message" id="form-message" role="alert"></p>
-      </form>
-    </section>
+    <div id="directory-view-section">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Shop overview</p>
+        <h1 id="page-title">Customer directory</h1>
+        <p class="intro-copy">Register rice shop customers, search accounts, and open customer profiles.</p>
+      </section>
 
-    <section class="summary-grid" aria-label="Payment summary">
-      <article class="summary-card">
-        <p class="summary-label"><span class="summary-dot"></span>Total sales</p>
-        <div>
-          <p class="summary-value" id="total-sales">₹0</p>
-          <p class="summary-note">Across all customer accounts</p>
+      <section class="entry-card" aria-labelledby="entry-heading">
+        <h2 class="entry-heading" id="entry-heading">Add a customer</h2>
+        <p class="entry-description">Register a permanent customer record in the PostgreSQL ledger.</p>
+        <form id="customer-form" novalidate>
+          <div class="entry-grid">
+            <label class="field-label" for="customer-name">Customer name
+              <input class="field-input" id="customer-name" name="customer_name" type="text" maxlength="120" autocomplete="name" placeholder="e.g. Ramesh Kumar" required>
+            </label>
+            <label class="field-label" for="customer-phone">Phone number
+              <input class="field-input" id="customer-phone" name="phone_number" type="tel" maxlength="24" autocomplete="tel" placeholder="e.g. 9876543210" required>
+            </label>
+            <label class="field-label" for="customer-address">Address (optional)
+              <input class="field-input" id="customer-address" name="address" type="text" maxlength="500" autocomplete="street-address" placeholder="e.g. Main Bazaar, Shop 4">
+            </label>
+          </div>
+          <div class="entry-footer">
+            <p class="entry-hint">A unique customer ID is generated automatically.</p>
+            <button class="submit-button" id="add-customer-btn" type="submit">Add customer</button>
+          </div>
+          <p class="form-message" id="form-message" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="summary-grid" aria-label="Customer summary">
+        <article class="summary-card">
+          <p class="summary-label"><span class="summary-dot"></span>Active customers</p>
+          <div>
+            <p class="summary-value" id="active-customers-count">0</p>
+            <p class="summary-note">Registered in active directory</p>
+          </div>
+        </article>
+        <article class="summary-card">
+          <p class="summary-label"><span class="summary-dot"></span>Archived customers</p>
+          <div>
+            <p class="summary-value" id="archived-customers-count">0</p>
+            <p class="summary-note">Preserved inactive accounts</p>
+          </div>
+        </article>
+        <article class="summary-card">
+          <p class="summary-label"><span class="summary-dot"></span>Showing now</p>
+          <div>
+            <p class="summary-value" id="showing-customers-count">0</p>
+            <p class="summary-note">Matching current view</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="ledger" aria-labelledby="ledger-title">
+        <div class="ledger-header">
+          <div>
+            <h2 class="ledger-title" id="ledger-title">Customer accounts</h2>
+            <span class="customer-count" id="customer-count">Loading customers...</span>
+          </div>
+          <div class="controls">
+            <label class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m16 16 4 4"></path>
+              </svg>
+              <input class="search-input" id="search" type="search" placeholder="Search name, phone, or ID" aria-label="Search customers by name, phone, or customer ID">
+            </label>
+            <label>
+              <span class="visually-hidden" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Filter customer directory</span>
+              <select class="filter-select" id="status-filter" aria-label="Filter customer directory">
+                <option value="active">Active customers</option>
+                <option value="archived">Archived customers</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="loading-banner" id="directory-loading">Loading customer records...</div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Customer ID</th>
+                <th scope="col">Name</th>
+                <th scope="col">Phone Number</th>
+                <th scope="col">Address</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="customer-rows"></tbody>
+          </table>
+          <div class="empty-state" id="empty-state">No customers registered yet. Add a customer above to get started.</div>
+        </div>
+        <div class="pagination-bar" id="pagination-bar" hidden>
+          <span id="page-info">Page 1 of 1</span>
+          <div class="pagination-controls">
+            <button class="action-btn" id="prev-page" type="button">Previous</button>
+            <button class="action-btn" id="next-page" type="button">Next</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="profile-view-section" aria-labelledby="profile-name" hidden>
+      <button class="back-button" id="back-to-directory" type="button">← Back to customer directory</button>
+      <div class="loading-banner" id="profile-loading">Loading customer profile...</div>
+
+      <article class="profile-card" id="profile-card">
+        <div class="profile-header">
+          <div class="profile-identity">
+            <span class="profile-avatar" id="profile-avatar" aria-hidden="true">--</span>
+            <div>
+              <div class="profile-title-row">
+                <span class="id-badge" id="profile-id">#—</span>
+                <h1 class="profile-name" id="profile-name">Customer Profile</h1>
+                <span class="status settled" id="profile-status">Active</span>
+              </div>
+              <p class="intro-copy" id="profile-subtitle">Customer account details</p>
+            </div>
+          </div>
+          <div class="profile-actions">
+            <button class="action-btn primary" id="profile-edit-btn" type="button">Edit details</button>
+            <button class="action-btn warn" id="profile-archive-btn" type="button">Archive customer</button>
+          </div>
+        </div>
+
+        <div class="profile-meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Phone number</span>
+            <span class="meta-value" id="profile-phone">—</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Address</span>
+            <span class="meta-value" id="profile-address">—</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Registration date</span>
+            <span class="meta-value" id="profile-created">—</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Last updated</span>
+            <span class="meta-value" id="profile-updated">—</span>
+          </div>
         </div>
       </article>
-      <article class="summary-card">
-        <p class="summary-label"><span class="summary-dot"></span>Amount collected</p>
-        <div>
-          <p class="summary-value" id="total-paid">₹0</p>
-          <p class="summary-note">Payments received so far</p>
+
+      <section class="summary-grid" aria-label="Customer financial overview">
+        <article class="summary-card">
+          <p class="summary-label"><span class="summary-dot"></span>Total purchases</p>
+          <div>
+            <p class="summary-value">—</p>
+            <p class="summary-note">Available once Phase 4 is enabled</p>
+          </div>
+        </article>
+        <article class="summary-card">
+          <p class="summary-label"><span class="summary-dot"></span>Total payments</p>
+          <div>
+            <p class="summary-value">—</p>
+            <p class="summary-note">Available once Phase 4 is enabled</p>
+          </div>
+        </article>
+        <article class="summary-card">
+          <p class="summary-label"><span class="summary-dot"></span>Outstanding balance</p>
+          <div>
+            <p class="summary-value">—</p>
+            <p class="summary-note">Available once Phase 4 is enabled</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="ledger" aria-labelledby="history-title">
+        <div class="ledger-header">
+          <div>
+            <h2 class="ledger-title" id="history-title">Transaction history</h2>
+            <span class="customer-count">Credit purchases and payments will appear here in Phase 4</span>
+          </div>
         </div>
-      </article>
-      <article class="summary-card">
-        <p class="summary-label"><span class="summary-dot"></span>Balance due</p>
-        <div>
-          <p class="summary-value" id="total-balance">₹0</p>
-          <p class="summary-note">Still to be collected</p>
-        </div>
-      </article>
+        <div class="empty-state" style="display:block">No transactions recorded yet.</div>
+      </section>
     </section>
 
-    <section class="ledger" aria-labelledby="ledger-title">
-      <div class="ledger-header">
-        <div>
-          <h2 class="ledger-title" id="ledger-title">Customer accounts</h2>
-          <span class="customer-count" id="customer-count"></span>
-        </div>
-        <div class="controls">
-          <label class="search-wrap">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="m16 16 4 4"></path>
-            </svg>
-            <input class="search-input" id="search" type="search" placeholder="Search name or phone" aria-label="Search customers by name or phone">
-          </label>
-          <label>
-            <span class="visually-hidden" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Filter customers</span>
-            <select class="filter-select" id="status-filter" aria-label="Filter customers">
-              <option value="all">All customers</option>
-              <option value="due">Balance due</option>
-              <option value="settled">Fully paid</option>
-            </select>
-          </label>
-        </div>
-      </div>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Customer</th>
-              <th scope="col">Phone number</th>
-              <th scope="col">Rice weight</th>
-              <th scope="col">Total amount</th>
-              <th scope="col">Amount paid</th>
-              <th scope="col">Balance</th>
-              <th scope="col">Status</th>
-            </tr>
-          </thead>
-          <tbody id="customer-rows"></tbody>
-        </table>
-        <div class="empty-state" id="empty-state">No sales yet. Add a rice sale above to get started.</div>
-      </div>
-    </section>
-    <p class="footnote">Customer records are saved in this browser on this device.</p>
+    <p class="footnote">Customer records are stored permanently in PostgreSQL.</p>
   </main>
 
+  <div class="modal-backdrop" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title" hidden>
+    <div class="modal-card">
+      <h2 class="modal-title" id="edit-modal-title">Edit customer details</h2>
+      <p class="modal-copy">Update customer contact information in PostgreSQL.</p>
+      <form id="edit-customer-form" novalidate>
+        <div class="modal-fields">
+          <label class="field-label" for="edit-customer-name">Customer name
+            <input class="field-input" id="edit-customer-name" type="text" maxlength="120" required>
+          </label>
+          <label class="field-label" for="edit-customer-phone">Phone number
+            <input class="field-input" id="edit-customer-phone" type="tel" maxlength="24" required>
+          </label>
+          <label class="field-label" for="edit-customer-address">Address (optional)
+            <input class="field-input" id="edit-customer-address" type="text" maxlength="500">
+          </label>
+        </div>
+        <p class="form-message" id="edit-form-message" role="alert"></p>
+        <div class="modal-actions">
+          <button class="secondary-button" id="edit-cancel-btn" type="button">Cancel</button>
+          <button class="submit-button" id="edit-save-btn" type="submit">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="archive-modal" role="dialog" aria-modal="true" aria-labelledby="archive-modal-title" hidden>
+    <div class="modal-card">
+      <h2 class="modal-title" id="archive-modal-title">Archive customer?</h2>
+      <p class="modal-copy" id="archive-modal-copy">Archived customers are hidden from the active directory, and all their records remain safely preserved.</p>
+      <div class="modal-actions">
+        <button class="secondary-button" id="archive-cancel-btn" type="button">Cancel</button>
+        <button class="submit-button" id="archive-confirm-btn" type="button">Archive customer</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const storageKey = "golden-grain-rice-sales";
-    const currency = new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
+    const ownerNameBadge = document.getElementById("owner-name");
+    const logoutButton = document.getElementById("logout-button");
+    let authVerified = false;
+    let lastSessionCheckAt = 0;
+
+    async function verifyOwnerSession({ redirectOnExpired = false } = {}) {
+      try {
+        const response = await fetch("/api/auth/me", {
+          method: "GET",
+          credentials: "include"
+        });
+
+        if (!response.ok) {
+          const target = redirectOnExpired ? "/login?expired=1" : "/login";
+          window.location.replace(target);
+          return false;
+        }
+
+        const data = await response.json().catch(() => ({}));
+        if (data.owner && data.owner.username) {
+          ownerNameBadge.textContent = data.owner.username;
+          ownerNameBadge.hidden = false;
+        }
+        logoutButton.hidden = false;
+        document.body.classList.remove("auth-checking");
+        authVerified = true;
+        lastSessionCheckAt = Date.now();
+        return true;
+      } catch {
+        window.location.replace(redirectOnExpired ? "/login?expired=1" : "/login");
+        return false;
+      }
+    }
+
+    logoutButton.addEventListener("click", async () => {
+      logoutButton.disabled = true;
+      try {
+        await fetch("/api/auth/logout", {
+          method: "POST",
+          credentials: "include"
+        });
+      } finally {
+        window.location.replace("/login");
+      }
     });
 
+    window.addEventListener("focus", () => {
+      if (authVerified && Date.now() - lastSessionCheckAt > 15000) {
+        verifyOwnerSession({ redirectOnExpired: true });
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && authVerified && Date.now() - lastSessionCheckAt > 15000) {
+        verifyOwnerSession({ redirectOnExpired: true });
+      }
+    });
+
+    setInterval(() => {
+      if (authVerified) {
+        verifyOwnerSession({ redirectOnExpired: true });
+      }
+    }, 60000);
+
+    verifyOwnerSession({ redirectOnExpired: false }).then((ok) => {
+      if (ok) {
+        loadCustomers();
+      }
+    });
+
+    const PAGE_LIMIT = 10;
+    const toastBanner = document.getElementById("toast-banner");
+    const toastText = document.getElementById("toast-text");
+    const toastClose = document.getElementById("toast-close");
+
+    const directorySection = document.getElementById("directory-view-section");
+    const profileSection = document.getElementById("profile-view-section");
+
     const rows = document.getElementById("customer-rows");
-    const search = document.getElementById("search");
+    const searchInput = document.getElementById("search");
     const statusFilter = document.getElementById("status-filter");
+    const directoryLoading = document.getElementById("directory-loading");
     const emptyState = document.getElementById("empty-state");
-    const form = document.getElementById("customer-form");
+    const customerCountEl = document.getElementById("customer-count");
+    const paginationBar = document.getElementById("pagination-bar");
+    const pageInfoEl = document.getElementById("page-info");
+    const prevPageBtn = document.getElementById("prev-page");
+    const nextPageBtn = document.getElementById("next-page");
+
+    const activeCountEl = document.getElementById("active-customers-count");
+    const archivedCountEl = document.getElementById("archived-customers-count");
+    const showingCountEl = document.getElementById("showing-customers-count");
+
+    const addForm = document.getElementById("customer-form");
     const nameInput = document.getElementById("customer-name");
     const phoneInput = document.getElementById("customer-phone");
-    const weightInput = document.getElementById("rice-weight");
-    const totalInput = document.getElementById("total-amount");
-    const paidInput = document.getElementById("amount-paid");
+    const addressInput = document.getElementById("customer-address");
     const formMessage = document.getElementById("form-message");
-    const submitButton = form.querySelector('button[type="submit"]');
-    let customers = [];
-    let storageReady = true;
+    const addSubmitBtn = document.getElementById("add-customer-btn");
 
-    try {
-      const savedCustomers = localStorage.getItem(storageKey);
-      if (savedCustomers !== null) {
-        const parsedCustomers = JSON.parse(savedCustomers);
-        if (!Array.isArray(parsedCustomers) || parsedCustomers.some((customer) =>
-          !customer ||
-          typeof customer.name !== "string" ||
-          typeof customer.phone !== "string" ||
-          !Number.isFinite(customer.weightKg) ||
-          !Number.isFinite(customer.totalAmount) ||
-          !Number.isFinite(customer.amountPaid) ||
-          customer.weightKg <= 0 ||
-          customer.totalAmount <= 0 ||
-          customer.amountPaid < 0 ||
-          customer.amountPaid > customer.totalAmount
-        )) {
-          throw new Error("Saved customer records have an invalid format.");
-        }
-        customers = parsedCustomers;
-      }
-    } catch (error) {
-      storageReady = false;
-      submitButton.disabled = true;
-      formMessage.textContent = "Could not load saved records. Your existing browser data was left unchanged, and new sales are disabled.";
-      console.error("Unable to load rice sales from browser storage:", error);
-    }
+    const backToDirectoryBtn = document.getElementById("back-to-directory");
+    const profileLoading = document.getElementById("profile-loading");
+    const profileCard = document.getElementById("profile-card");
+    const profileAvatar = document.getElementById("profile-avatar");
+    const profileId = document.getElementById("profile-id");
+    const profileName = document.getElementById("profile-name");
+    const profileStatus = document.getElementById("profile-status");
+    const profilePhone = document.getElementById("profile-phone");
+    const profileAddress = document.getElementById("profile-address");
+    const profileCreated = document.getElementById("profile-created");
+    const profileUpdated = document.getElementById("profile-updated");
+    const profileEditBtn = document.getElementById("profile-edit-btn");
+    const profileArchiveBtn = document.getElementById("profile-archive-btn");
 
-    function initials(name) {
-      return name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
-    }
+    const editModal = document.getElementById("edit-modal");
+    const editForm = document.getElementById("edit-customer-form");
+    const editNameInput = document.getElementById("edit-customer-name");
+    const editPhoneInput = document.getElementById("edit-customer-phone");
+    const editAddressInput = document.getElementById("edit-customer-address");
+    const editFormMessage = document.getElementById("edit-form-message");
+    const editCancelBtn = document.getElementById("edit-cancel-btn");
+    const editSaveBtn = document.getElementById("edit-save-btn");
 
-    function escapeHTML(value) {
-      return value.replace(/[&<>"']/g, (character) => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      })[character]);
-    }
+    const archiveModal = document.getElementById("archive-modal");
+    const archiveModalTitle = document.getElementById("archive-modal-title");
+    const archiveModalCopy = document.getElementById("archive-modal-copy");
+    const archiveCancelBtn = document.getElementById("archive-cancel-btn");
+    const archiveConfirmBtn = document.getElementById("archive-confirm-btn");
 
-    function updateBalancePreview() {
-      const total = Number(totalInput.value);
-      const paid = Number(paidInput.value);
-      const validAmounts = totalInput.value !== "" && paidInput.value !== "" &&
-        Number.isFinite(total) && Number.isFinite(paid) && total > 0 && paid >= 0 && paid <= total;
-
-      paidInput.setCustomValidity(paid > total ? "Amount paid cannot exceed the total amount." : "");
-      document.getElementById("balance-preview").textContent = validAmounts
-        ? currency.format(Math.round((total - paid) * 100) / 100)
-        : "—";
-    }
-
-    function renderCustomers() {
-      const query = search.value.trim().toLowerCase();
-      const filter = statusFilter.value;
-      const filteredCustomers = customers.filter((customer) => {
-        const matchesSearch = customer.name.toLowerCase().includes(query) || customer.phone.toLowerCase().includes(query);
-        const isSettled = customer.totalAmount === customer.amountPaid;
-        const matchesStatus = filter === "all" || (filter === "settled" ? isSettled : !isSettled);
-        return matchesSearch && matchesStatus;
-      });
-
-      rows.innerHTML = filteredCustomers.map((customer) => {
-        const balance = Math.round((customer.totalAmount - customer.amountPaid) * 100) / 100;
-        const settled = balance === 0;
-        return `
-          <tr>
-            <td>
-              <div class="customer-cell">
-                <span class="avatar" aria-hidden="true">${escapeHTML(initials(customer.name))}</span>
-                <span><span class="customer-name">${escapeHTML(customer.name)}</span><span class="customer-type">Rice customer</span></span>
-              </div>
-            </td>
-            <td class="phone">${escapeHTML(customer.phone)}</td>
-            <td class="money">${customer.weightKg.toLocaleString("en-IN")} kg</td>
-            <td class="money">${currency.format(customer.totalAmount)}</td>
-            <td class="money paid">${currency.format(customer.amountPaid)}</td>
-            <td class="money ${settled ? "" : "balance"}">${currency.format(balance)}</td>
-            <td><span class="status ${settled ? "settled" : ""}">${settled ? "Paid" : "Due"}</span></td>
-          </tr>
-        `;
-      }).join("");
-
-      emptyState.textContent = customers.length
-        ? "No customers match your search."
-        : "No sales yet. Add a rice sale above to get started.";
-      emptyState.style.display = filteredCustomers.length ? "none" : "block";
-      document.getElementById("customer-count").textContent = `${filteredCustomers.length} of ${customers.length} customers`;
-
-      const totals = customers.reduce((summary, customer) => {
-        summary.sales += customer.totalAmount;
-        summary.paid += customer.amountPaid;
-        summary.balance += customer.totalAmount - customer.amountPaid;
-        return summary;
-      }, { sales: 0, paid: 0, balance: 0 });
-      document.getElementById("total-sales").textContent = currency.format(totals.sales);
-      document.getElementById("total-paid").textContent = currency.format(totals.paid);
-      document.getElementById("total-balance").textContent = currency.format(totals.balance);
-    }
-
-    function showFormMessage(message) {
-      formMessage.textContent = message;
-    }
+    let currentView = "active";
+    let currentPage = 1;
+    let totalPages = 1;
+    let customersCache = [];
+    let selectedProfileCustomer = null;
+    let editingCustomerId = null;
+    let archivingCustomer = null;
+    let isCreatingCustomer = false;
+    let isUpdatingCustomer = false;
+    let isTogglingArchive = false;
+    let searchDebounceTimer = null;
+    let toastTimer = null;
 
     document.getElementById("today").textContent = new Intl.DateTimeFormat("en-IN", {
       weekday: "short",
@@ -836,52 +1331,491 @@
       year: "numeric"
     }).format(new Date());
 
-    search.addEventListener("input", renderCustomers);
-    statusFilter.addEventListener("change", renderCustomers);
-    totalInput.addEventListener("input", updateBalancePreview);
-    paidInput.addEventListener("input", updateBalancePreview);
-    form.addEventListener("input", () => {
-      if (storageReady) showFormMessage("");
+    function initials(name) {
+      return String(name || "")
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((part) => part[0] || "")
+        .join("")
+        .toUpperCase() || "--";
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function formatDateTime(isoString) {
+      if (!isoString) return "—";
+      const date = new Date(isoString);
+      if (Number.isNaN(date.getTime())) return "—";
+      return new Intl.DateTimeFormat("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      }).format(date);
+    }
+
+    function showToast(message, isError = false) {
+      clearTimeout(toastTimer);
+      toastText.textContent = message;
+      toastBanner.className = isError ? "toast-banner visible error" : "toast-banner visible";
+      toastTimer = setTimeout(() => {
+        toastBanner.classList.remove("visible");
+      }, 4500);
+    }
+
+    toastClose.addEventListener("click", () => {
+      toastBanner.classList.remove("visible");
     });
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!storageReady) return;
 
-      const totalAmount = Math.round(Number(totalInput.value) * 100) / 100;
-      const amountPaid = Math.round(Number(paidInput.value) * 100) / 100;
-      const weightKg = Number(weightInput.value);
-      if (!form.reportValidity()) return;
+    function validateClientCustomerFields({ customer_name, phone_number, address }) {
+      const name = customer_name.trim().replace(/\s+/g, " ");
+      const phone = phone_number.trim().replace(/\s+/g, " ");
+      const addr = address.trim();
 
-      const customer = {
-        name: nameInput.value.trim(),
-        phone: phoneInput.value.trim(),
-        weightKg,
-        totalAmount,
-        amountPaid
+      if (!name) return { error: "Customer name is required." };
+      if (name.length < 2) return { error: "Customer name must be at least 2 characters." };
+      if (!phone) return { error: "Phone number is required." };
+      if (!/^\+?[\d\s\-()]+$/.test(phone)) {
+        return { error: "Phone number can only contain digits, spaces, +, -, and parentheses." };
+      }
+      const digits = phone.replace(/\D/g, "");
+      if (digits.length < 7 || digits.length > 15) {
+        return { error: "Please enter a valid phone number (7 to 15 digits)." };
+      }
+
+      return {
+        payload: {
+          customer_name: name,
+          phone_number: phone,
+          address: addr || null
+        }
       };
-      if (!customer.name || !customer.phone) {
-        showFormMessage("Enter the customer's name and phone number.");
-        return;
+    }
+
+    async function apiRequest(url, options = {}) {
+      const response = await fetch(url, {
+        ...options,
+        credentials: "include",
+        headers: {
+          ...(options.body ? { "Content-Type": "application/json" } : {}),
+          ...(options.headers || {})
+        }
+      });
+
+      if (response.status === 401) {
+        window.location.replace("/login?expired=1");
+        throw new Error("Session expired.");
       }
 
-      const updatedCustomers = [...customers, customer];
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.message || "Request failed. Please try again.");
+      }
+
+      return data;
+    }
+
+    function updateSummaryCounts(counts, visibleLength) {
+      if (counts) {
+        activeCountEl.textContent = String(counts.activeCount ?? 0);
+        archivedCountEl.textContent = String(counts.archivedCount ?? 0);
+      }
+      showingCountEl.textContent = String(visibleLength);
+    }
+
+    function renderDirectory(customers, pagination) {
+      customersCache = customers;
+      const query = searchInput.value.trim();
+
+      rows.innerHTML = customers.map((customer) => {
+        const addressText = customer.address ? escapeHTML(customer.address) : "—";
+        const archiveAction = customer.is_active
+          ? `<button class="action-btn warn" data-action="archive" data-id="${customer.id}" type="button">Archive</button>`
+          : `<button class="action-btn primary" data-action="restore" data-id="${customer.id}" type="button">Restore</button>`;
+
+        return `
+          <tr>
+            <td>
+              <button class="customer-link" data-action="view" data-id="${customer.id}" type="button">
+                <span class="id-badge">#${customer.id}</span>
+              </button>
+            </td>
+            <td>
+              <button class="customer-link" data-action="view" data-id="${customer.id}" type="button">
+                <span class="customer-cell">
+                  <span class="avatar" aria-hidden="true">${escapeHTML(initials(customer.customer_name))}</span>
+                  <span>
+                    <span class="customer-name">${escapeHTML(customer.customer_name)}</span>
+                    <span class="customer-type">${customer.is_active ? "Active account" : "Archived account"}</span>
+                  </span>
+                </span>
+              </button>
+            </td>
+            <td class="phone">${escapeHTML(customer.phone_number)}</td>
+            <td class="address-cell" title="${customer.address ? escapeHTML(customer.address) : ""}">${addressText}</td>
+            <td>
+              <div class="row-actions">
+                <button class="action-btn" data-action="view" data-id="${customer.id}" type="button">View</button>
+                <button class="action-btn primary" data-action="edit" data-id="${customer.id}" type="button">Edit</button>
+                ${archiveAction}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      if (query) {
+        emptyState.textContent = "No matching customers found.";
+      } else if (currentView === "archived") {
+        emptyState.textContent = "No archived customers.";
+      } else {
+        emptyState.textContent = "No customers registered yet. Add a customer above to get started.";
+      }
+
+      emptyState.style.display = customers.length ? "none" : "block";
+
+      const total = pagination?.total ?? customers.length;
+      totalPages = pagination?.totalPages ?? 1;
+      currentPage = pagination?.page ?? 1;
+
+      const label = currentView === "archived" ? "archived" : "active";
+      customerCountEl.textContent = query
+        ? `${total} matching ${label} customer${total === 1 ? "" : "s"}`
+        : `${total} ${label} customer${total === 1 ? "" : "s"}`;
+
+      if (total > PAGE_LIMIT || currentPage > 1) {
+        paginationBar.hidden = false;
+        pageInfoEl.textContent = `Page ${currentPage} of ${totalPages}`;
+        prevPageBtn.disabled = currentPage <= 1;
+        nextPageBtn.disabled = currentPage >= totalPages;
+      } else {
+        paginationBar.hidden = true;
+      }
+    }
+
+    async function loadCustomers() {
+      directoryLoading.classList.add("active");
+      const query = searchInput.value.trim();
+
       try {
-        localStorage.setItem(storageKey, JSON.stringify(updatedCustomers));
+        let endpoint;
+        if (query) {
+          endpoint = `/api/customers/search?q=${encodeURIComponent(query)}&status=${encodeURIComponent(currentView)}&page=${currentPage}&limit=${PAGE_LIMIT}`;
+        } else if (currentView === "archived") {
+          endpoint = `/api/customers/archived?page=${currentPage}&limit=${PAGE_LIMIT}`;
+        } else {
+          endpoint = `/api/customers?page=${currentPage}&limit=${PAGE_LIMIT}`;
+        }
+
+        const data = await apiRequest(endpoint);
+        renderDirectory(data.customers || [], data.pagination);
+        updateSummaryCounts(data.counts, (data.customers || []).length);
       } catch (error) {
-        showFormMessage("Could not save this sale in the browser. Please check available storage and try again.");
-        console.error("Unable to save rice sale to browser storage:", error);
+        if (error.message !== "Session expired.") {
+          showToast(error.message, true);
+        }
+      } finally {
+        directoryLoading.classList.remove("active");
+      }
+    }
+
+    function renderProfile(customer) {
+      selectedProfileCustomer = customer;
+      profileAvatar.textContent = initials(customer.customer_name);
+      profileId.textContent = `#${customer.id}`;
+      profileName.textContent = customer.customer_name;
+      profilePhone.textContent = customer.phone_number;
+      profileAddress.textContent = customer.address || "—";
+      profileCreated.textContent = formatDateTime(customer.created_at);
+      profileUpdated.textContent = formatDateTime(customer.updated_at);
+
+      if (customer.is_active) {
+        profileStatus.textContent = "Active";
+        profileStatus.className = "status settled";
+        profileArchiveBtn.textContent = "Archive customer";
+        profileArchiveBtn.className = "action-btn warn";
+      } else {
+        profileStatus.textContent = "Archived";
+        profileStatus.className = "status";
+        profileArchiveBtn.textContent = "Restore customer";
+        profileArchiveBtn.className = "action-btn primary";
+      }
+    }
+
+    async function openCustomerProfile(customerId) {
+      directorySection.hidden = true;
+      profileSection.hidden = false;
+      profileCard.hidden = true;
+      profileLoading.classList.add("active");
+
+      try {
+        const data = await apiRequest(`/api/customers/${customerId}`);
+        renderProfile(data.customer);
+        profileCard.hidden = false;
+      } catch (error) {
+        if (error.message !== "Session expired.") {
+          showToast(error.message, true);
+          closeCustomerProfile();
+        }
+      } finally {
+        profileLoading.classList.remove("active");
+      }
+    }
+
+    function closeCustomerProfile() {
+      selectedProfileCustomer = null;
+      profileSection.hidden = true;
+      directorySection.hidden = false;
+    }
+
+    function openEditModal(customer) {
+      editingCustomerId = customer.id;
+      editNameInput.value = customer.customer_name;
+      editPhoneInput.value = customer.phone_number;
+      editAddressInput.value = customer.address || "";
+      editFormMessage.textContent = "";
+      editModal.hidden = false;
+      editNameInput.focus();
+    }
+
+    function closeEditModal() {
+      editingCustomerId = null;
+      editModal.hidden = true;
+    }
+
+    function openArchiveModal(customer) {
+      archivingCustomer = customer;
+      archiveModalTitle.textContent = `Archive ${customer.customer_name}?`;
+      archiveModalCopy.textContent =
+        "Archived customers are hidden from the active directory, and all their records remain preserved so you can restore them anytime.";
+      archiveModal.hidden = false;
+    }
+
+    function closeArchiveModal() {
+      archivingCustomer = null;
+      archiveModal.hidden = true;
+    }
+
+    async function restoreCustomer(customer) {
+      try {
+        const data = await apiRequest(`/api/customers/${customer.id}/restore`, {
+          method: "PATCH"
+        });
+        showToast(data.message || "Customer restored.");
+        if (selectedProfileCustomer && selectedProfileCustomer.id === customer.id) {
+          renderProfile(data.customer);
+        }
+        await loadCustomers();
+      } catch (error) {
+        if (error.message !== "Session expired.") {
+          showToast(error.message, true);
+        }
+      }
+    }
+
+    addForm.addEventListener("input", () => {
+      if (formMessage.textContent) formMessage.textContent = "";
+    });
+
+    addForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (isCreatingCustomer) return;
+
+      const validation = validateClientCustomerFields({
+        customer_name: nameInput.value,
+        phone_number: phoneInput.value,
+        address: addressInput.value
+      });
+
+      if (validation.error) {
+        formMessage.textContent = validation.error;
         return;
       }
 
-      customers = updatedCustomers;
-      form.reset();
-      paidInput.value = "0";
-      updateBalancePreview();
-      renderCustomers();
-      nameInput.focus();
+      formMessage.textContent = "";
+      isCreatingCustomer = true;
+      addSubmitBtn.disabled = true;
+      addSubmitBtn.textContent = "Adding customer...";
+
+      try {
+        const data = await apiRequest("/api/customers", {
+          method: "POST",
+          body: JSON.stringify(validation.payload)
+        });
+        addForm.reset();
+        currentView = "active";
+        statusFilter.value = "active";
+        currentPage = 1;
+        searchInput.value = "";
+        showToast(`Customer #${data.customer.id} (${data.customer.customer_name}) added.`);
+        await loadCustomers();
+        nameInput.focus();
+      } catch (error) {
+        if (error.message !== "Session expired.") {
+          formMessage.textContent = error.message;
+        }
+      } finally {
+        isCreatingCustomer = false;
+        addSubmitBtn.disabled = false;
+        addSubmitBtn.textContent = "Add customer";
+      }
     });
-    updateBalancePreview();
-    renderCustomers();
+
+    searchInput.addEventListener("input", () => {
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        currentPage = 1;
+        loadCustomers();
+      }, 250);
+    });
+
+    statusFilter.addEventListener("change", () => {
+      currentView = statusFilter.value === "archived" ? "archived" : "active";
+      currentPage = 1;
+      loadCustomers();
+    });
+
+    prevPageBtn.addEventListener("click", () => {
+      if (currentPage > 1) {
+        currentPage -= 1;
+        loadCustomers();
+      }
+    });
+
+    nextPageBtn.addEventListener("click", () => {
+      if (currentPage < totalPages) {
+        currentPage += 1;
+        loadCustomers();
+      }
+    });
+
+    rows.addEventListener("click", (event) => {
+      const target = event.target.closest("[data-action]");
+      if (!target) return;
+
+      const action = target.dataset.action;
+      const id = Number(target.dataset.id);
+      const customer = customersCache.find((item) => item.id === id);
+      if (!customer) return;
+
+      if (action === "view") {
+        openCustomerProfile(id);
+      } else if (action === "edit") {
+        openEditModal(customer);
+      } else if (action === "archive") {
+        openArchiveModal(customer);
+      } else if (action === "restore") {
+        restoreCustomer(customer);
+      }
+    });
+
+    backToDirectoryBtn.addEventListener("click", closeCustomerProfile);
+
+    profileEditBtn.addEventListener("click", () => {
+      if (selectedProfileCustomer) {
+        openEditModal(selectedProfileCustomer);
+      }
+    });
+
+    profileArchiveBtn.addEventListener("click", () => {
+      if (!selectedProfileCustomer) return;
+      if (selectedProfileCustomer.is_active) {
+        openArchiveModal(selectedProfileCustomer);
+      } else {
+        restoreCustomer(selectedProfileCustomer);
+      }
+    });
+
+    editCancelBtn.addEventListener("click", closeEditModal);
+    editModal.addEventListener("click", (event) => {
+      if (event.target === editModal) closeEditModal();
+    });
+
+    editForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (isUpdatingCustomer || !editingCustomerId) return;
+
+      const validation = validateClientCustomerFields({
+        customer_name: editNameInput.value,
+        phone_number: editPhoneInput.value,
+        address: editAddressInput.value
+      });
+
+      if (validation.error) {
+        editFormMessage.textContent = validation.error;
+        return;
+      }
+
+      editFormMessage.textContent = "";
+      isUpdatingCustomer = true;
+      editSaveBtn.disabled = true;
+      editSaveBtn.textContent = "Saving...";
+
+      try {
+        const data = await apiRequest(`/api/customers/${editingCustomerId}`, {
+          method: "PUT",
+          body: JSON.stringify(validation.payload)
+        });
+        closeEditModal();
+        showToast(data.message || "Customer updated.");
+        if (selectedProfileCustomer && selectedProfileCustomer.id === data.customer.id) {
+          renderProfile(data.customer);
+        }
+        await loadCustomers();
+      } catch (error) {
+        if (error.message !== "Session expired.") {
+          editFormMessage.textContent = error.message;
+        }
+      } finally {
+        isUpdatingCustomer = false;
+        editSaveBtn.disabled = false;
+        editSaveBtn.textContent = "Save changes";
+      }
+    });
+
+    archiveCancelBtn.addEventListener("click", closeArchiveModal);
+    archiveModal.addEventListener("click", (event) => {
+      if (event.target === archiveModal) closeArchiveModal();
+    });
+
+    archiveConfirmBtn.addEventListener("click", async () => {
+      if (isTogglingArchive || !archivingCustomer) return;
+      const targetCustomer = archivingCustomer;
+
+      isTogglingArchive = true;
+      archiveConfirmBtn.disabled = true;
+      archiveConfirmBtn.textContent = "Archiving...";
+
+      try {
+        const data = await apiRequest(`/api/customers/${targetCustomer.id}/archive`, {
+          method: "PATCH"
+        });
+        closeArchiveModal();
+        showToast(data.message || "Customer archived.");
+        if (selectedProfileCustomer && selectedProfileCustomer.id === targetCustomer.id) {
+          renderProfile(data.customer);
+        }
+        await loadCustomers();
+      } catch (error) {
+        if (error.message !== "Session expired.") {
+          showToast(error.message, true);
+        }
+      } finally {
+        isTogglingArchive = false;
+        archiveConfirmBtn.disabled = false;
+        archiveConfirmBtn.textContent = "Archive customer";
+      }
+    });
   </script>
 </body>
 </html>

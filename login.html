@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>Owner Sign In | Kanishk Traders</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2b22;
+      --muted: #788178;
+      --green: #2f6847;
+      --green-dark: #234d35;
+      --green-soft: #eaf2eb;
+      --cream: #f6f7f2;
+      --line: #e9ece5;
+      --white: #fff;
+      --error: #a13b32;
+      --error-soft: #fdf1ef;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: grid;
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px 16px;
+      place-items: center;
+      color: var(--ink);
+      background: var(--cream);
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .auth-shell {
+      width: min(420px, 100%);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .brand-mark {
+      display: grid;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border-radius: 14px;
+      color: var(--white);
+      background: var(--green);
+      font-size: 23px;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-caption {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .login-card {
+      padding: 28px 26px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 720;
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      margin: 8px 0 22px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .login-form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .field-label {
+      display: grid;
+      gap: 7px;
+      color: #606a61;
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .field-input {
+      width: 100%;
+      min-width: 0;
+      height: 42px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      outline: none;
+      color: var(--ink);
+      background: var(--white);
+      font-size: 13px;
+    }
+
+    .field-input:focus {
+      border-color: #93af98;
+      box-shadow: 0 0 0 3px rgba(47, 104, 71, 0.1);
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .field-input {
+      padding-right: 44px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 6px;
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .toggle-password:hover {
+      color: var(--ink);
+      background: var(--cream);
+    }
+
+    .toggle-password:focus-visible {
+      outline: 2px solid rgba(47, 104, 71, 0.35);
+      outline-offset: 1px;
+    }
+
+    .toggle-password svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .form-message {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: var(--error);
+      background: var(--error-soft);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .form-message:empty {
+      display: none;
+    }
+
+    .submit-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 42px;
+      margin-top: 2px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 8px;
+      color: var(--white);
+      background: var(--green);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .submit-button:hover:not(:disabled) {
+      background: var(--green-dark);
+    }
+
+    .submit-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+
+    .submit-button:focus-visible {
+      outline: 3px solid rgba(47, 104, 71, 0.25);
+      outline-offset: 2px;
+    }
+
+    .spinner {
+      display: none;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: var(--white);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    .submit-button[aria-busy="true"] .spinner {
+      display: inline-block;
+    }
+
+    .auth-note {
+      margin: 16px 2px 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 22px 18px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="auth-shell">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">⌁</div>
+      <div>
+        <p class="brand-name">Kanishk Traders</p>
+        <p class="brand-caption">Customer credit ledger system</p>
+      </div>
+    </div>
+
+    <section class="login-card" aria-labelledby="login-title">
+      <p class="eyebrow">Owner access</p>
+      <h1 id="login-title">Sign in</h1>
+      <p class="subtitle">Enter your owner credentials to open the customer credit ledger.</p>
+
+      <form class="login-form" id="login-form" novalidate>
+        <label class="field-label" for="username">Username
+          <input
+            class="field-input"
+            id="username"
+            name="username"
+            type="text"
+            maxlength="50"
+            autocomplete="username"
+            placeholder="Enter owner username"
+            required
+          >
+        </label>
+
+        <label class="field-label" for="password">Password
+          <div class="password-wrap">
+            <input
+              class="field-input"
+              id="password"
+              name="password"
+              type="password"
+              maxlength="200"
+              autocomplete="current-password"
+              placeholder="Enter password"
+              required
+            >
+            <button
+              class="toggle-password"
+              id="toggle-password"
+              type="button"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              <svg id="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </label>
+
+        <p class="form-message" id="login-message" role="alert"></p>
+
+        <button class="submit-button" id="login-button" type="submit">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="login-button-label">Sign in to ledger</span>
+        </button>
+      </form>
+    </section>
+
+    <p class="auth-note">Single-owner private access · Golden Grain Rice shop ledger</p>
+  </main>
+
+  <script>
+    const loginForm = document.getElementById("login-form");
+    const usernameInput = document.getElementById("username");
+    const passwordInput = document.getElementById("password");
+    const togglePasswordButton = document.getElementById("toggle-password");
+    const eyeIcon = document.getElementById("eye-icon");
+    const loginMessage = document.getElementById("login-message");
+    const loginButton = document.getElementById("login-button");
+    const loginButtonLabel = document.getElementById("login-button-label");
+
+    let isSubmitting = false;
+
+    function showMessage(message) {
+      loginMessage.textContent = message;
+    }
+
+    function setLoading(loading) {
+      isSubmitting = loading;
+      loginButton.disabled = loading;
+      loginButton.setAttribute("aria-busy", loading ? "true" : "false");
+      loginButtonLabel.textContent = loading ? "Signing in..." : "Sign in to ledger";
+    }
+
+    function updatePasswordVisibility() {
+      const reveal = passwordInput.type === "password";
+      passwordInput.type = reveal ? "text" : "password";
+      togglePasswordButton.setAttribute("aria-pressed", reveal ? "true" : "false");
+      togglePasswordButton.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
+      eyeIcon.innerHTML = reveal
+        ? '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line>'
+        : '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle>';
+    }
+
+    async function redirectIfAuthenticated() {
+      try {
+        const response = await fetch("/api/auth/me", {
+          method: "GET",
+          credentials: "include"
+        });
+        if (response.ok) {
+          window.location.replace("/");
+        }
+      } catch {
+        // Stay on login page if connectivity check fails
+      }
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("expired") === "1") {
+      showMessage("Your session has expired. Please sign in again.");
+    }
+
+    togglePasswordButton.addEventListener("click", updatePasswordVisibility);
+
+    loginForm.addEventListener("input", () => {
+      if (loginMessage.textContent) {
+        showMessage("");
+      }
+    });
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (isSubmitting) return;
+
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!username && !password) {
+        showMessage("Please enter your username and password.");
+        usernameInput.focus();
+        return;
+      }
+
+      if (!username) {
+        showMessage("Please enter your username.");
+        usernameInput.focus();
+        return;
+      }
+
+      if (!password) {
+        showMessage("Please enter your password.");
+        passwordInput.focus();
+        return;
+      }
+
+      showMessage("");
+      setLoading(true);
+
+      try {
+        const response = await fetch("/api/auth/login", {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          showMessage(data.message || "Unable to sign in. Please try again.");
+          setLoading(false);
+          return;
+        }
+
+        window.location.replace("/");
+      } catch {
+        showMessage("Network error while signing in. Please check your connection and try again.");
+        setLoading(false);
+      }
+    });
+
+    redirectIfAuthenticated();
+  </script>
+</body>
+</html>
